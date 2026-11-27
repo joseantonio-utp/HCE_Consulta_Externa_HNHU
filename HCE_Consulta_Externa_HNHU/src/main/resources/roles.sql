@@ -1,0 +1,2 @@
+INSERT INTO rol (codigo) VALUES ('MEDICO'), ('ARCHIVO'), ('ADMINISTRATIVO')
+ON DUPLICATE KEY UPDATE codigo = rol.codigo;

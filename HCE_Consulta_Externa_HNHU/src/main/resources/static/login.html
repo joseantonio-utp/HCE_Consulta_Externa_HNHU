@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Acceso institucional | HNHU</title>
+  <link rel="icon" href="/assets/hospital.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script type="module" src="/assets/js/login.js"></script>
+</head>
+<body class="acceso">
+  <main class="acceso-panel">
+    <div class="acceso-marca">
+      <img src="/assets/hospital.svg" width="44" height="44" alt="">
+      <div><strong>Hospital Nacional Hipólito Unanue</strong><span>Consulta externa</span></div>
+    </div>
+    <div class="acceso-cuerpo">
+      <h1>Iniciar sesión</h1>
+      <p class="subtitulo">Ingresa tus credenciales institucionales para acceder a las historias clínicas electrónicas.</p>
+      <form id="login" class="form-vertical">
+        <label>Usuario<input name="usuario" required maxlength="40" pattern="[A-Za-z0-9_.\-]+" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+        <label>Contraseña<input name="clave" type="password" required maxlength="72" autocomplete="current-password"></label>
+        <p id="mensaje" class="aviso" role="status" hidden></p>
+        <button class="boton primario" type="submit">Ingresar</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

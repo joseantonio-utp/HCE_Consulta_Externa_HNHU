@@ -1,0 +1,99 @@
+@base = http://127.0.0.1:8080
+@usuario = medico
+@historia = 1
+@documento = 1
+@guia = 1
+
+### Obtener token para iniciar sesión
+# @name csrfLogin
+GET {{base}}/api/auth/csrf
+
+### Iniciar sesión (conservar la cookie actualizada)
+POST {{base}}/api/auth/login
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrfLogin.response.body.$.token}}
+
+{
+  "usuario": "{{usuario}}",
+  "clave": "{{$processEnv HCE_HTTP_CLAVE}}"
+}
+
+### Consultar sesión
+GET {{base}}/api/auth/sesion
+
+### Buscar por apellidos
+GET {{base}}/api/historias?q=Quispe&page=0&size=8
+
+### Buscar por número de historia
+GET {{base}}/api/historias?q=HCE-000001&page=0
+
+### Buscar por DNI
+GET {{base}}/api/historias?q=99073101&page=0
+
+### Contadores de digitalización
+GET {{base}}/api/historias/resumen
+
+### Consultar ficha
+GET {{base}}/api/historias/{{historia}}
+
+### Consultar metadatos documentales
+GET {{base}}/api/historias/{{historia}}/documentos
+
+### Consultar contenido (MEDICO)
+GET {{base}}/api/documentos/{{documento}}
+
+### Emitir y descargar historia (MEDICO)
+GET {{base}}/api/historias/{{historia}}/pdf
+
+### Buscar guías
+GET {{base}}/api/guias?categoria=CLINICA&q=consulta&page=0
+
+### Descargar guía
+GET {{base}}/api/guias/{{guia}}/descargar
+
+### Token de la sesión autenticada para subir una guía
+# @name csrfSubir
+GET {{base}}/api/auth/csrf
+
+### Subir guía (ARCHIVO o ADMINISTRATIVO)
+POST {{base}}/api/guias
+Content-Type: multipart/form-data; boundary=HCE-Guide-17
+X-CSRF-TOKEN: {{csrfSubir.response.body.$.token}}
+
+--HCE-Guide-17
+Content-Disposition: form-data; name="titulo"
+
+Control de expedientes
+--HCE-Guide-17
+Content-Disposition: form-data; name="categoria"
+
+DIGITALIZACION
+--HCE-Guide-17
+Content-Disposition: form-data; name="version"
+
+1.0
+--HCE-Guide-17
+Content-Disposition: form-data; name="fechaVigencia"
+
+2026-11-20
+--HCE-Guide-17
+Content-Disposition: form-data; name="archivo"; filename="guia.pdf"
+Content-Type: application/pdf
+
+< ./guia.pdf
+--HCE-Guide-17--
+
+### Consultar auditoría (ADMINISTRATIVO)
+GET {{base}}/api/auditoria?usuario=medico&accion=IMPRIMIR_HISTORIA&page=0
+
+### Filtrar por fecha (ADMINISTRATIVO)
+GET {{base}}/api/auditoria?desde=2026-01-01&hasta=2026-12-31&page=0
+
+### Obtener token para cerrar sesión
+# @name csrfSalir
+GET {{base}}/api/auth/csrf
+
+### Cerrar sesión
+POST {{base}}/api/auth/logout
+X-CSRF-TOKEN: {{csrfSalir.response.body.$.token}}
+
