@@ -17,7 +17,7 @@ function iniciar(sesion) {
       <nav class="navegacion" aria-label="Menú principal">
         <a href="#buscar">${icon("buscar")} Historias clínicas</a>
         <a href="#guias">${icon("libro")} Guías</a>
-        ${sesion.rol === "ADMINISTRATIVO" ? `<a href="#auditoria">${icon("historial")} Trazabilidad</a>` : ""}
+        ${sesion.rol === "ADMINISTRATIVO" ? `<a href="#auditoria">${icon("historial")} Historial de consultas</a>` : ""}
       </nav>
       <div class="sesion">
         <div class="usuario"><span class="usuario-icono">${icon("usuario")}</span>

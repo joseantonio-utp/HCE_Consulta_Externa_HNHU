@@ -14,7 +14,7 @@ function fila(a) {
 }
 
 export function auditoria(root, signal) {
-  root.innerHTML = encabezado("Trazabilidad de accesos", "Revisa los eventos del sistema y verifica las emisiones de PDF.")
+  root.innerHTML = encabezado("Historial de consultas", "Revisa los eventos del sistema y verifica los emisores.")
     + `<section class="panel pad" aria-label="Filtros de auditoría">
       <form class="form-linea" id="filtros">
         <label class="fecha">Desde<input type="date" name="desde"></label>

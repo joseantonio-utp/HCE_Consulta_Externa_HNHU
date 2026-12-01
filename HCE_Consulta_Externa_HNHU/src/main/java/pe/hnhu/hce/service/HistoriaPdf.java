@@ -1,7 +1,5 @@
 package pe.hnhu.hce.service;
 
-import com.lowagie.text.*;
-import com.lowagie.text.pdf.*;
 import java.awt.Color;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -9,7 +7,25 @@ import java.time.Instant;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
+
 import org.springframework.stereotype.Component;
+
+import com.lowagie.text.Chunk;
+import com.lowagie.text.Document;
+import com.lowagie.text.DocumentException;
+import com.lowagie.text.Element;
+import com.lowagie.text.Font;
+import com.lowagie.text.PageSize;
+import com.lowagie.text.Paragraph;
+import com.lowagie.text.Phrase;
+import com.lowagie.text.pdf.BaseFont;
+import com.lowagie.text.pdf.ColumnText;
+import com.lowagie.text.pdf.PdfPCell;
+import com.lowagie.text.pdf.PdfPTable;
+import com.lowagie.text.pdf.PdfPageEventHelper;
+import com.lowagie.text.pdf.PdfTemplate;
+import com.lowagie.text.pdf.PdfWriter;
+
 import pe.hnhu.hce.dto.Historias;
 
 @Component
@@ -196,8 +212,6 @@ public class HistoriaPdf {
             ColumnText.showTextAligned(lienzo, Element.ALIGN_LEFT,
                     new Phrase("HOSPITAL NACIONAL HIPÓLITO UNANUE", rotulo), inicio, alto - 49, 0);
             ColumnText.showTextAligned(lienzo, Element.ALIGN_RIGHT, new Phrase(historia, pie), fin, alto - 49, 0);
-            ColumnText.showTextAligned(lienzo, Element.ALIGN_LEFT,
-                    new Phrase("Verificación " + codigo, pie), inicio, 35, 0);
             ColumnText.showTextAligned(lienzo, Element.ALIGN_RIGHT,
                     new Phrase("Página " + writer.getPageNumber() + " de", pie), fin - 25, 35, 0);
             lienzo.addTemplate(paginas, fin - 22, 35);
